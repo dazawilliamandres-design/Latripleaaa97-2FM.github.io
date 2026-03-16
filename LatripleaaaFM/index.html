@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Triple A 97.2 FM - Tu Radio Online</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Supabase SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body data-admin-email="la-triple@fm.com" data-admin-pass="la-triple97.2alvaroalvarez" data-supabase-url="https://tpgtjixawdpougnzqnew.supabase.co" data-supabase-key="sb_publishable_VcFWTlX9_P_qc7ZL4jTRMA_wuK1dvUj">
+
+    <!-- Header Navigation -->
+    <header class="header" id="header">
+        <div class="container navbar">
+            <a href="#inicio" class="logo">
+                <img id="editable-img-0" data-is-editable-img="true" src="assets/img/logo.png" alt="La Triple A 97.2 FM" style="height: 45px; width: auto;">
+            </a>
+            <nav class="nav-links">
+                <a href="#inicio">Inicio</a>
+                <a href="#reproductor">En Vivo</a>
+                <a href="#nosotros">Nosotros</a>
+                <a href="#programacion">Programas</a>
+                <a href="#publicidad">Publicidad</a>
+                <a href="#redes">Redes</a>
+                <a href="#contacto" class="btn-sm">Contacto</a>
+            </nav>
+            <button class="mobile-menu-btn" aria-label="Abrir menú">
+                <i class="ph ph-list"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Nav -->
+    <div class="mobile-nav">
+        <nav class="mobile-nav-links">
+            <a href="#inicio">Inicio</a>
+            <a href="#reproductor">En Vivo</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#programacion">Programas</a>
+            <a href="#publicidad">Publicidad</a>
+            <a href="#redes">Redes</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="inicio" class="hero section-spacing">
+            <div class="hero-bg-waves"></div>
+            <div class="container hero-content align-center">
+                <div class="hero-logo-wrapper" style="margin-bottom: 20px;">
+                    <img id="editable-img-1" data-is-editable-img="true" src="assets/img/logo.png" alt="La Triple A 97.2 FM" style="max-height: 220px; width: auto; max-width: 100%;">
+                </div>
+                <h1 class="hero-title" style="display: none;">
+                    La Triple A 97.2 FM
+                </h1>
+                <h2 class="hero-subtitle-large" style="font-size: 2.5rem; color: var(--accent-yellow); font-family: var(--font-heading); font-weight: 700; margin-bottom: 20px; text-shadow: 0 4px 10px rgba(0,0,0,0.3);">
+                    Tu Ritmo, Tu Vida
+                </h2>
+                <p class="hero-subtitle">La mejor programación musical y de entretenimiento, directo a tus oídos, 24/7 en línea.</p>
+                <div class="hero-cta">
+                    <a href="#reproductor" class="btn btn-primary pulse">
+                        <i class="ph-fill ph-play-circle"></i> Escuchar en vivo
+                    </a>
+                    <a href="#contacto" class="btn btn-outline">Contáctanos</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Player Section -->
+        <section id="reproductor" class="player-section section-spacing reveal">
+            <div class="container">
+                <div class="player-container glass-panel">
+                    <!-- Main Controls Area -->
+                    <div class="player-main">
+                        <div class="player-info">
+                            <div class="now-playing-anim">
+                                <span class="bar"></span>
+                                <span class="bar"></span>
+                                <span class="bar"></span>
+                                <span class="bar"></span>
+                            </div>
+                            <div class="text-info">
+                                <span class="live-badge">EN VIVO</span>
+                                <h2>Transmisión Central</h2>
+                                <p>Únete a la mejor sintonía en este momento.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="player-controls">
+                            <!-- Hidden audio element for streaming url -->
+                            <audio id="radio-stream" src="https://usest-sp1.golivestream.net/8002/stream" preload="none" crossorigin="anonymous">
+                                Tu navegador no soporta el elemento de audio.
+                            </audio>
+
+                            <button id="play-pause-btn" class="control-btn play-btn" aria-label="Reproducir">
+                                <i class="ph-fill ph-play"></i>
+                            </button>
+
+                            <div class="volume-control">
+                                <i class="ph ph-speaker-high" id="volume-icon"></i>
+                                <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.8" aria-label="Volumen">
+                            </div>
+
+                            <button id="eq-toggle-btn" class="eq-btn" title="Ecualizador">
+                                <i class="ph ph-equalizer"></i>
+                                <span>EQ</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Equalizer Drawer Area -->
+                    <div id="eq-drawer" class="eq-drawer">
+                        <div class="eq-drawer-content">
+                            <div class="eq-slider-group">
+                                <label>Bajos</label>
+                                <input type="range" id="eq-bass" min="-10" max="10" step="1" value="0">
+                                <span class="eq-value" id="val-bass">0dB</span>
+                            </div>
+                            <div class="eq-slider-group">
+                                <label>Medios</label>
+                                <input type="range" id="eq-mids" min="-10" max="10" step="1" value="0">
+                                <span class="eq-value" id="val-mids">0dB</span>
+                            </div>
+                            <div class="eq-slider-group">
+                                <label>Agudos</label>
+                                <input type="range" id="eq-treble" min="-10" max="10" step="1" value="0">
+                                <span class="eq-value" id="val-treble">0dB</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="nosotros" class="about-section section-spacing reveal">
+            <div class="container about-grid">
+                <div class="about-text">
+                    <h2 class="section-title">Sobre <span class="highlight">Nosotros</span></h2>
+                    <p>Somos <strong>La Triple A 97.2 FM</strong>, una emisora nacida con la pasión de conectar a nuestra comunidad en San Juan del Cesar, La Guajira, a través de la música y la información de calidad.</p>
+                    
+                    <div class="mission-vision">
+                        <div class="mv-card">
+                            <i class="ph ph-target"></i>
+                            <h3>Misión</h3>
+                            <p>Brindar entretenimiento y cultura con un formato fresco y moderno que acompañe el día a día de nuestros oyentes.</p>
+                        </div>
+                        <div class="mv-card">
+                            <i class="ph ph-eye"></i>
+                            <h3>Visión</h3>
+                            <p>Ser la radio online líder, reconocida por su excelencia en sonido y programación en toda la región.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-images">
+                    <div class="image-wrapper" style="background: none; box-shadow: none;">
+                        <img id="editable-img-about" data-is-editable-img="true" src="assets/img/logo.png" alt="Logo La Triple A" style="width: 100%; height: auto; object-fit: contain; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1));">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Programming Section -->
+        <section id="programacion" class="schedule-section section-spacing bg-light reveal">
+            <div class="container">
+                <h2 class="section-title align-center">Nuestra <span class="highlight">Programación</span></h2>
+                <div class="program-grid">
+                    <!-- Program Card 1 -->
+                    <div class="program-card">
+                        <div class="card-img">
+                            <img id="editable-img-prog-1" data-is-editable-img="true" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Programa 1" style="width: 100%; height: 100%; object-fit: cover;">
+                            <span class="time-badge">08:00 - 10:00</span>
+                        </div>
+                        <div class="card-content">
+                            <h3>Amanecer con AAA</h3>
+                            <p>Despierta con la mejor energía, noticias locales y los éxitos del momento.</p>
+                            <span class="host"><i class="ph ph-microphone-stage"></i> DJ Mañanero</span>
+                        </div>
+                    </div>
+                    <!-- Program Card 2 -->
+                    <div class="program-card">
+                        <div class="card-img">
+                            <img id="editable-img-prog-2" data-is-editable-img="true" src="https://images.unsplash.com/photo-1619983081563-430f63602796?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Programa 2" style="width: 100%; height: 100%; object-fit: cover;">
+                            <span class="time-badge">12:00 - 15:00</span>
+                        </div>
+                        <div class="card-content">
+                            <h3>Mediodía Mix</h3>
+                            <p>Las mezclas más explosivas para acompañar tu almuerzo con mucho ritmo.</p>
+                            <span class="host"><i class="ph ph-microphone-stage"></i> Dj Mixmaster</span>
+                        </div>
+                    </div>
+                    <!-- Program Card 3 -->
+                    <div class="program-card">
+                        <div class="card-img">
+                            <img id="editable-img-prog-3" data-is-editable-img="true" src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Programa 3" style="width: 100%; height: 100%; object-fit: cover;">
+                            <span class="time-badge">18:00 - 20:00</span>
+                        </div>
+                        <div class="card-content">
+                            <h3>El Regreso a Casa</h3>
+                            <p>Relájate después del trabajo con una selección musical suave y comentarios del día.</p>
+                            <span class="host"><i class="ph ph-microphone-stage"></i> Locutor Estrella</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Advertising Section -->
+        <section id="publicidad" class="ads-section section-spacing reveal">
+            <div class="container ads-container">
+                <div class="ads-content glass-panel">
+                    <h2 class="section-title">Anúnciate con <span class="highlight">Nosotros</span></h2>
+                    <p class="ads-desc">Llega a miles de oyentes diarios. Impulsa tu negocio anunciándote en nuestra emisora con planes adaptados a tu presupuesto.</p>
+                    <ul class="ads-benefits">
+                        <li><i class="ph-fill ph-check-circle"></i> Gran alcance y audiencia segmentada</li>
+                        <li><i class="ph-fill ph-check-circle"></i> Menciones en vivo y spots publicitarios</li>
+                        <li><i class="ph-fill ph-check-circle"></i> Presencia en nuestra web y redes sociales</li>
+                    </ul>
+                    <a href="#contacto" class="btn btn-primary mt-4">Solicitar Información</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contacto" class="contact-section section-spacing bg-light reveal">
+            <div class="container">
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h2 class="section-title">Habla con <span class="highlight">Nosotros</span></h2>
+                        <p>¿Tienes dudas sobre publicidad, alianzas o sugerencias? Escríbenos y te responderemos pronto.</p>
+                        
+                        <div class="contact-methods">
+                            <div class="method">
+                                <i class="ph-fill ph-envelope-simple"></i>
+                                <span>latripleafm@gmail.com</span>
+                            </div>
+                            <div class="method">
+                                <i class="ph-fill ph-phone"></i>
+                                <span>+57 310 667 6312</span>
+                            </div>
+                            <div class="method">
+                                <i class="ph-fill ph-whatsapp-logo"></i>
+                                <span>WhatsApp (310 667 6312)</span>
+                            </div>
+                            <div class="method">
+                                <i class="ph-fill ph-map-pin"></i>
+                                <span>San Juan del Cesar, La Guajira</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-cta-wrapper align-center glass-panel" style="padding: 40px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 20px;">
+                        <i class="ph-fill ph-whatsapp-logo" style="font-size: 5rem; color: #25D366;"></i>
+                        <h3 style="font-size: 1.8rem; font-family: var(--font-heading);">Chatea con nosotros</h3>
+                        <p style="color: var(--text-muted);">Puedes enviarnos un mensaje directamente por WhatsApp para publicidad o sugerencias.</p>
+                        <a href="https://wa.me/573106676312" target="_blank" class="btn btn-primary w-100" style="background-color: #25D366; border: none;">
+                            Enviar Mensaje <i class="ph ph-whatsapp-logo"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Social Media Section -->
+        <section id="redes" class="social-section section-spacing reveal">
+            <div class="container">
+                <h2 class="section-title align-center">Sintoniza con <span class="highlight">Nosotros</span></h2>
+                <div class="social-cards-grid triangle-layout">
+                    <!-- Card 1: Emisora IG -->
+                    <a href="https://instagram.com/latriplea97.2" target="_blank" class="social-card instagram glass-panel">
+                        <div class="social-icon-wrapper">
+                            <i class="ph-fill ph-instagram-logo"></i>
+                        </div>
+                        <div class="social-card-content">
+                            <h3>@latriplea97.2</h3>
+                            <p>¡No te pierdas de nada! Síguenos para ver el detrás de cámaras y enterarte de todo lo nuevo.</p>
+                            <span class="social-action">Seguir en Instagram <i class="ph ph-arrow-up-right"></i></span>
+                        </div>
+                    </a>
+                    <!-- Card 2: Facebook -->
+                    <a href="https://www.facebook.com/latriplea97.2/?ref=PROFILE_EDIT_xav_ig_profile_page_web#" target="_blank" class="social-card facebook glass-panel">
+                        <div class="social-icon-wrapper">
+                            <i class="ph-fill ph-facebook-logo"></i>
+                        </div>
+                        <div class="social-card-content">
+                            <h3>La Triple A 97.2 FM</h3>
+                            <p>Únete a nuestra comunidad en Facebook para ver transmisiones en vivo y noticias.</p>
+                            <span class="social-action">Seguir en Facebook <i class="ph ph-arrow-up-right"></i></span>
+                        </div>
+                    </a>
+                    <!-- Card 3: Dueño IG (Bottom) -->
+                    <a href="https://instagram.com/alvarotriplea" target="_blank" class="social-card instagram glass-panel card-bottom">
+                        <div class="social-icon-wrapper">
+                            <i class="ph-fill ph-instagram-logo"></i>
+                        </div>
+                        <div class="social-card-content">
+                            <h3>@alvarotriplea</h3>
+                            <p>Conoce al director y entérate de los mejores momentos de la radio Triple A.</p>
+                            <span class="social-action">Seguir ahora <i class="ph ph-arrow-up-right"></i></span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <a href="#inicio" class="logo">
+                    <img id="editable-img-5" data-is-editable-img="true" src="assets/img/logo.png" alt="La Triple A 97.2 FM" style="height: 60px; width: auto; margin-bottom: 15px;">
+                </a>
+                <p>Transmitiendo la mejor programación desde San Juan del Cesar, La Guajira. 24/7 en línea.</p>
+            </div>
+            
+            <div id="redes" class="footer-social">
+                <h3>Síguenos</h3>
+                <div class="social-icons triangle-footer">
+                    <a href="https://instagram.com/latriplea97.2" target="_blank" aria-label="Instagram Emisora" class="social-link"><i class="ph-fill ph-instagram-logo"></i> @latriplea97.2</a>
+                    <a href="https://www.facebook.com/latriplea97.2/?ref=PROFILE_EDIT_xav_ig_profile_page_web#" target="_blank" aria-label="Facebook Emisora" class="social-link"><i class="ph-fill ph-facebook-logo"></i> Facebook</a>
+                    <a href="https://instagram.com/alvarotriplea" target="_blank" aria-label="Instagram Dueño" class="social-link link-bottom"><i class="ph-fill ph-instagram-logo"></i> @alvarotriplea</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container" style="display: flex; justify-content: center; align-items: center; gap: 10px;">
+                <p>&copy; 2026 La Triple A 97.2 FM. Todos los derechos reservados.</p>
+                <button id="admin-trigger" class="btn-text" style="font-size: 0.8rem; color: #64748b; background: transparent; border: none; cursor: pointer; text-decoration: underline;">Administrador</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Admin Login Modal -->
+    <div id="admin-modal" class="modal-overlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 10000; align-items: center; justify-content: center;">
+        <div class="modal-content glass-panel" style="padding: 40px; max-width: 400px; width: 90%; border-radius: var(--border-radius); border: 1px solid var(--primary-green);">
+            <h3 style="margin-bottom: 25px; text-align: center; color: var(--primary-green); font-size: 1.8rem;">Panel de Control</h3>
+            <div class="form-group" style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 8px; font-weight: 500;">Correo Electrónico</label>
+                <input type="email" id="admin-email-input" placeholder="admin@ejemplo.com" style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px;">
+            </div>
+            <div class="form-group" style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 8px; font-weight: 500;">Contraseña</label>
+                <input type="password" id="admin-pass-input" placeholder="********" style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px;">
+            </div>
+            <div class="modal-actions" style="display: flex; justify-content: flex-end; gap: 15px; margin-top: 30px;">
+                <button id="close-modal" class="btn btn-outline" style="border-color: var(--text-muted); color: var(--text-muted);">Cancelar</button>
+                <button id="login-btn" class="btn btn-primary">Entrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Toolbar -->
+    <div id="admin-toolbar" style="display: none; position: fixed; bottom: 20px; right: 20px; z-index: 9999; background: var(--bg-dark); padding: 15px; border-radius: 30px; gap: 10px; box-shadow: var(--shadow-hover); border: 2px solid var(--primary-green); align-items: center;">
+        <span style="color: white; align-self: center; margin-right: 10px; font-weight: 600;">MODO EDITOR</span>
+        <button id="save-changes" class="btn btn-primary btn-sm">Guardar Cambios</button>
+        <button id="logout-btn" class="btn btn-outline btn-sm">Salir</button>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
